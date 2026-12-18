@@ -1,0 +1,30 @@
+services:
+  bloghub:
+    build: .
+    container_name: bloghub-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      APP_NAME: BlogHub
+      SECRET_KEY: ${SECRET_KEY:-docker-dev-secret-key-change-in-production}
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 60
+      DATABASE_URL: sqlite:////app/data/bloghub.db
+      CORS_ORIGINS: "*"
+      UPLOAD_DIR: uploads
+    volumes:
+      - bloghub_data:/app/data
+      - ./uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  bloghub_data:

@@ -1,0 +1,30 @@
+# Environment variables
+.env
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# SQLite database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded user images (keep the folder via .gitkeep)
+uploads/*
+!uploads/.gitkeep
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
